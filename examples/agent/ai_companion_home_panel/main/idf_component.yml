@@ -1,0 +1,53 @@
+## IDF Component Manager Manifest File
+dependencies:
+  idf:
+    version: ">=5.3"
+
+  # Hal
+  espressif/brookesia_hal_adaptor:
+    version: "*"
+    override_path: "../../../../hal/brookesia_hal_adaptor"
+  espressif/brookesia_hal_boards:
+    version: "*"
+    override_path: "../../../../hal/brookesia_hal_boards"
+
+  # Services
+  espressif/brookesia_service_audio:
+    version: "*"
+    override_path: "../../../../service/brookesia_service_audio"
+  espressif/brookesia_service_nvs:
+    version: "*"
+    override_path: "../../../../service/brookesia_service_nvs"
+  espressif/brookesia_service_sntp:
+    version: "*"
+    override_path: "../../../../service/brookesia_service_sntp"
+  espressif/brookesia_service_wifi:
+    version: "*"
+    override_path: "../../../../service/brookesia_service_wifi"
+
+  # Agents
+  espressif/brookesia_agent_coze:
+    version: "*"
+    override_path: "../../../../agent/brookesia_agent_coze"
+  espressif/brookesia_agent_openai:
+    version: "*"
+    override_path: "../../../../agent/brookesia_agent_openai"
+  espressif/brookesia_agent_xiaozhi:
+    version: "*"
+    override_path: "../../../../agent/brookesia_agent_xiaozhi"
+
+  # Expressions
+  espressif/brookesia_expression_emote:
+    version: "*"
+    override_path: "../../../../expression/brookesia_expression_emote"
+
+  # Others
+  espressif/esp_lvgl_adapter:
+    version: "0.4.*"
+
+  # 钉死 board manager 版本：0.5.14 引入了 joltwallet/littlefs 条件依赖
+  # （if $CONFIG{ESP_BOARD_DEV_LITTLEFS_SUPPORT}），但本板用 fs_spiffs，
+  # 本地已装/已锁定的是 0.5.13。不锁的话 0.5.* 会被解析到缓存里的 0.5.14，
+  # 导致 "Missing required kconfig option (ESP_BOARD_DEV_LITTLEFS_SUPPORT)"。
+  espressif/esp_board_manager:
+    version: "==0.5.13"

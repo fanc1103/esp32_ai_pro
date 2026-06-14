@@ -1,0 +1,37 @@
+idf_component_register(
+    SRCS "main.cpp"
+         "modules/sensor_manager.cpp"
+         "modules/home_control.cpp"
+         "modules/ai_interaction.cpp"
+         "modules/ui_manager.cpp"
+         "modules/wifi_manager.cpp"
+         "modules/wifi_prov.cpp"
+         "modules/music_player.cpp"
+         "modules/tts_manager.cpp"
+         "modules/button_manager.cpp"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES
+        brookesia_lib_utils
+        brookesia_service_manager
+        brookesia_service_audio
+        brookesia_service_device
+        brookesia_service_wifi
+        brookesia_agent_manager
+        brookesia_agent_openai
+        brookesia_expression_emote
+        espressif2022__esp_emote_expression
+        brookesia_hal_interface
+        brookesia_hal_adaptor
+        esp_lcd
+        espressif__esp_lcd_st77916
+        esp_board_manager
+        esp_wifi
+        esp_netif
+        esp_event
+        nvs_flash
+        esp_http_client
+        esp_http_server
+        esp_driver_i2s
+        esp_driver_i2c
+        espressif__esp_codec_dev
+)

@@ -1,0 +1,126 @@
+menu "AI Companion Configuration"
+
+    menu "WiFi Settings"
+        config EXAMPLE_WIFI_SSID
+            string "WiFi SSID"
+            default "your_wifi_ssid"
+
+        config EXAMPLE_WIFI_PASSWORD
+            string "WiFi Password"
+            default "your_wifi_password"
+    endmenu
+
+    menu "Agent Configuration"
+        menuconfig EXAMPLE_AGENTS_ENABLE_COZE
+            bool "Enable Coze agent"
+            select BROOKESIA_AGENT_COZE_ENABLE_AUTO_REGISTER
+            default n
+
+        if EXAMPLE_AGENTS_ENABLE_COZE
+            config EXAMPLE_AGENTS_COZE_APP_ID
+                string "App ID"
+                default "110049xxxxxxx"
+
+            config EXAMPLE_AGENTS_COZE_PUBLIC_KEY
+                string "Public key"
+                default "lsKjtB67xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+            config EXAMPLE_AGENTS_COZE_PRIVATE_KEY_FILE_PATH
+                string "Private key"
+                default "./private_key.pem"
+
+            config EXAMPLE_AGENTS_COZE_CUSTOM_CONSUMER
+                string "Custom consumer (Optional)"
+                default ""
+
+            menuconfig EXAMPLE_AGENTS_COZE_BOT1_ENABLE
+                bool "Bot 1"
+                default y
+
+            if EXAMPLE_AGENTS_COZE_BOT1_ENABLE
+                config EXAMPLE_AGENTS_COZE_BOT1_NAME
+                    string "Bot name"
+                    default "Lin Jia Nv Hai"
+
+                config EXAMPLE_AGENTS_COZE_BOT1_ID
+                    string "Bot ID"
+                    default "7516538xxxxxxxxxxxx"
+
+                config EXAMPLE_AGENTS_COZE_BOT1_DESCRIPTION
+                    string "Bot description"
+                    default "A warm-voiced female AI character who listens to the user's thoughts and offers comforting responses."
+
+                config EXAMPLE_AGENTS_COZE_BOT1_VOICE_ID
+                    string "Bot voice ID"
+                    default "7426720361733144585"
+            endif
+
+            menuconfig EXAMPLE_AGENTS_COZE_BOT2_ENABLE
+                bool "Bot 2"
+                default n
+
+            if EXAMPLE_AGENTS_COZE_BOT2_ENABLE
+                config EXAMPLE_AGENTS_COZE_BOT2_NAME
+                    string "Bot name"
+                    default "Wan Qu Da Shu"
+
+                config EXAMPLE_AGENTS_COZE_BOT2_ID
+                    string "Bot ID"
+                    default "7516538xxxxxxxxxxxx"
+
+                config EXAMPLE_AGENTS_COZE_BOT2_DESCRIPTION
+                    string "Bot description"
+                    default "A male AI character with a regional accent. He responds quickly and concisely, but does not perform actions on behalf of the user."
+
+                config EXAMPLE_AGENTS_COZE_BOT2_VOICE_ID
+                    string "Bot voice ID"
+                    default "7426720361732915209"
+            endif
+        endif
+
+        menuconfig EXAMPLE_AGENTS_ENABLE_OPENAI
+            bool "Enable OpenAI agent"
+            select BROOKESIA_AGENT_OPENAI_ENABLE_AUTO_REGISTER
+            default n
+
+        if EXAMPLE_AGENTS_ENABLE_OPENAI
+            config EXAMPLE_AGENTS_OPENAI_API_KEY
+                string "API key"
+                default "sk-proj-xxx"
+
+            config EXAMPLE_AGENTS_OPENAI_MODEL
+                string "Model"
+                default "gpt-4o-realtime-preview"
+        endif
+
+        menuconfig EXAMPLE_AGENTS_ENABLE_XIAOZHI
+            bool "Enable Xiaozhi agent"
+            select BROOKESIA_AGENT_XIAOZHI_ENABLE_AUTO_REGISTER
+            default y
+    endmenu
+
+    menu "AI Personality Settings"
+        config EXAMPLE_AI_NAME
+            string "AI Name"
+            default "小智"
+
+        config EXAMPLE_AI_GREETING
+            string "AI Greeting"
+            default "你好！我是小智，你的AI伴侣。我可以帮你控制智能家居，也可以陪你聊天哦！"
+    endmenu
+
+endmenu
+
+# 兼容性垫片：esp_board_manager 的高版本候选（0.5.14+）manifest 把 joltwallet/littlefs
+# 列为条件依赖（if $CONFIG{ESP_BOARD_DEV_LITTLEFS_SUPPORT}）。本板锁定 0.5.13、用
+# fs_spiffs 不含 littlefs，其生成式 Kconfig（gen_codes/Kconfig.in）不定义该符号。
+# 组件解析器 idf_component_manager.prepare_components 评估该 if 时，符号值【只从
+# build/config/sdkconfig.json 读取】（见 prepare.py 的 KCONFIG_CONTEXT.update_from_file）；
+# 读不到就记入 missed_keys → exit 10 → CMake 报 "Missing required kconfig option"。
+#
+# 关键：必须带 prompt（下方 bool "..."）。无 prompt 的符号不会写入 sdkconfig.json，
+# 因此 component manager 永远读不到 —— 这正是“裸 bool”垫片之前无效的原因。
+# 带 prompt 后该符号以 =n 落进 sdkconfig.json，if 求值为 False：既不报缺失，也不引入 littlefs。
+config ESP_BOARD_DEV_LITTLEFS_SUPPORT
+    bool "[compat shim] esp_board_manager littlefs device support (keep disabled on this board)"
+    default n

@@ -1,0 +1,14 @@
+dependencies:
+  idf:
+    version: ">=5.3"
+  brookesia_lib_utils: "*"
+  brookesia_service_manager: "*"
+  brookesia_service_audio: "*"
+  brookesia_service_device: "*"
+  brookesia_service_wifi: "*"
+  brookesia_agent_manager: "*"
+  brookesia_agent_openai: "*"
+  brookesia_expression_emote: "*"
+  brookesia_hal_interface: "*"
+  brookesia_hal_adaptor: "*"
+  brookesia_hal_boards: "*"

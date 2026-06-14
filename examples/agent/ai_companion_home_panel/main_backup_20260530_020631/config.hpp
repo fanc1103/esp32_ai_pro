@@ -1,0 +1,47 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#pragma once
+
+#include "sdkconfig.h"
+
+namespace esp_brookesia::home_panel {
+
+// ===== WiFi =====
+#define WIFI_SSID      CONFIG_EXAMPLE_WIFI_SSID
+#define WIFI_PASSWORD  CONFIG_EXAMPLE_WIFI_PASSWORD
+
+// ===== AI Provider =====
+// 0=LOCAL, 1=OPENAI, 2=ANTHROPIC, 3=COZE, 4=XIAOZHI
+#define AI_PROVIDER    CONFIG_EXAMPLE_AI_PROVIDER
+
+// Shared
+#define AI_MAX_TOKENS   CONFIG_EXAMPLE_AI_MAX_TOKENS
+#define AI_TEMPERATURE  (CONFIG_EXAMPLE_AI_TEMPERATURE / 10.0f)
+
+// OpenAI
+#define OPENAI_API_KEY    CONFIG_EXAMPLE_OPENAI_API_KEY
+#define OPENAI_MODEL      CONFIG_EXAMPLE_OPENAI_MODEL
+#define OPENAI_API_URL    CONFIG_EXAMPLE_OPENAI_API_URL
+
+// Anthropic (Claude)
+#define ANTHROPIC_API_KEY   CONFIG_EXAMPLE_ANTHROPIC_API_KEY
+#define ANTHROPIC_MODEL     CONFIG_EXAMPLE_ANTHROPIC_MODEL
+#define ANTHROPIC_API_URL   CONFIG_EXAMPLE_ANTHROPIC_API_URL
+
+// Coze
+#define COZE_API_KEY   CONFIG_EXAMPLE_COZE_API_KEY
+#define COZE_BOT_ID    CONFIG_EXAMPLE_COZE_BOT_ID
+#define COZE_API_URL   CONFIG_EXAMPLE_COZE_API_URL
+
+// XiaoZhi
+#define XIAOZHI_API_KEY  CONFIG_EXAMPLE_XIAOZHI_API_KEY
+#define XIAOZHI_API_URL  CONFIG_EXAMPLE_XIAOZHI_API_URL
+
+// ===== Personality =====
+#define AI_NAME       CONFIG_EXAMPLE_AI_NAME
+#define AI_GREETING   CONFIG_EXAMPLE_AI_GREETING
+
+} // namespace esp_brookesia::home_panel

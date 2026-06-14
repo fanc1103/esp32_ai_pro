@@ -1,0 +1,91 @@
+# Peripherals Configuration for ESP32-S3-Touch-LCD-1.85B
+peripherals:
+  # I2C Configuration
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 11                         # GPIO11 - I2C SDA
+        scl: 10                         # GPIO10 - I2C SCL
+
+  # I2S Audio Configuration
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out                     # std-out, std-in
+    config: &i2s_config
+      port: 0
+      # Clock configuration
+      sample_rate_hz: 48000             # Sample rate in Hz
+      mclk_multiple: 256                # Multiple of MCLK to sample rate (256 or 384 for 24-bit)
+      # Slot configuration
+      data_bit_width: 16                # Data bit width (valid data bits per sample)
+      slot_bit_width: I2S_SLOT_BIT_WIDTH_AUTO  # Total bits per slot (I2S_SLOT_BIT_WIDTH_AUTO or specific value)
+      slot_mode: I2S_SLOT_MODE_STEREO   # I2S_SLOT_MODE_MONO or I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH      # I2S_STD_SLOT_LEFT, I2S_STD_SLOT_RIGHT, or I2S_STD_SLOT_BOTH slots
+      ws_width: 16                      # WS signal width in BCLK ticks
+
+      # GPIO configuration
+      pins:
+        mclk: 2                         # GPIO2 - I2S_MCLK
+        bclk: 48                        # GPIO48 - I2S_BCLK
+        ws: 38                          # GPIO38 - I2S_LRCK
+        dout: 47                        # GPIO47 - I2S_DOUT
+        din: 39                         # GPIO39 - I2S_DIN
+
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+    config: *i2s_config
+
+  # LCD SPI Configuration for ST77916 QSPI
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      # spi_bus_config_t fields
+      spi_bus_config:
+        spi_port: SPI2_HOST               # 0: SPI1_HOST, 1: SPI2_HOST, 2: SPI3_HOST
+        data0_io_num: 46                  # GPIO46 - LCD_DATA0
+        data1_io_num: 45                  # GPIO45 - LCD_DATA1
+        data2_io_num: 42                  # GPIO42 - LCD_DATA2
+        data3_io_num: 41                  # GPIO41 - LCD_DATA3
+        sclk_io_num: 40                   # GPIO40 - LCD_PCLK
+        max_transfer_sz: 259200           # 360*360*2 full-frame, avoids QSPI color truncation/garbage
+
+  # LCD Backlight Control
+  - name: ledc_backlight
+    type: ledc
+    role: none
+    config:
+      gpio_num: 5                         # GPIO5 - LCD_BL (PWM dimming)
+      freq_hz: 2000                       # PWM frequency 2kHz
+      duty: 0                             # Initial duty cycle (0%)
+      duty_resolution: LEDC_TIMER_10_BIT  # 10-bit duty resolution
+
+  # PA Control for audio output
+  - name: gpio_pa_control
+    type: gpio
+    config:
+      pin: 9                           # GPIO9 - PA_CTRL (audio power amplifier enable)
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # Audio Power Control
+  - name: gpio_power_audio
+    type: gpio
+    config:
+      pin: 9                           # GPIO9 - PA_CTRL (same as PA control)
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  # LCD and SD Card Power Control
+  - name: gpio_power_lcd_sdcard
+    type: gpio
+    config:
+      pin: 3                           # GPIO3 - LCD_RST (CHIP POWER_ON_OFF)
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1

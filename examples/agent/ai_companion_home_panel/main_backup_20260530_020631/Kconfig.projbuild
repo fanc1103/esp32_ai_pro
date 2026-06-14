@@ -1,0 +1,138 @@
+menu "AI Companion Configuration"
+
+    menu "WiFi Settings"
+        config EXAMPLE_WIFI_SSID
+            string "WiFi SSID"
+            default "your_wifi_ssid"
+
+        config EXAMPLE_WIFI_PASSWORD
+            string "WiFi Password"
+            default "your_wifi_password"
+    endmenu
+
+    menu "AI Provider Settings"
+        choice EXAMPLE_AI_PROVIDER_SELECT
+            prompt "AI Provider"
+            default EXAMPLE_AI_PROVIDER_LOCAL
+
+            config EXAMPLE_AI_PROVIDER_LOCAL
+                bool "Local (no network)"
+            config EXAMPLE_AI_PROVIDER_OPENAI
+                bool "OpenAI / Compatible"
+            config EXAMPLE_AI_PROVIDER_ANTHROPIC
+                bool "Anthropic (Claude)"
+            config EXAMPLE_AI_PROVIDER_COZE
+                bool "Coze"
+            config EXAMPLE_AI_PROVIDER_XIAOZHI
+                bool "XiaoZhi"
+        endchoice
+
+        config EXAMPLE_AI_PROVIDER
+            int
+            default 0 if EXAMPLE_AI_PROVIDER_LOCAL
+            default 1 if EXAMPLE_AI_PROVIDER_OPENAI
+            default 2 if EXAMPLE_AI_PROVIDER_ANTHROPIC
+            default 3 if EXAMPLE_AI_PROVIDER_COZE
+            default 4 if EXAMPLE_AI_PROVIDER_XIAOZHI
+
+        # ---- Shared ----
+        config EXAMPLE_AI_MAX_TOKENS
+            int "Max Tokens (response length)"
+            default 256
+            range 64 4096
+            help
+                Maximum tokens in the AI response. 256 is ~short reply, 1024 ~long.
+
+        config EXAMPLE_AI_TEMPERATURE
+            int "Temperature (x10)"
+            default 7
+            range 0 20
+            help
+                Temperature * 10. 0 = deterministic, 20 = very random. Default 7 = 0.7.
+
+        # ---- OpenAI ----
+        config EXAMPLE_OPENAI_API_KEY
+            string "API Key"
+            default ""
+            depends on EXAMPLE_AI_PROVIDER_OPENAI
+            help
+                OpenAI API key (sk-xxx) or compatible proxy key.
+
+        config EXAMPLE_OPENAI_MODEL
+            string "Model"
+            default "gpt-3.5-turbo"
+            depends on EXAMPLE_AI_PROVIDER_OPENAI
+
+        config EXAMPLE_OPENAI_API_URL
+            string "API URL"
+            default "https://api.openai.com/v1/chat/completions"
+            depends on EXAMPLE_AI_PROVIDER_OPENAI
+            help
+                Endpoint URL. Change for proxy / compatible services:
+                  DeepSeek: https://api.deepseek.com/v1/chat/completions
+                  智谱:     https://open.bigmodel.cn/api/paas/v4/chat/completions
+                  通义:     https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+
+        # ---- Anthropic ----
+        config EXAMPLE_ANTHROPIC_API_KEY
+            string "API Key"
+            default ""
+            depends on EXAMPLE_AI_PROVIDER_ANTHROPIC
+            help
+                Anthropic API key (sk-ant-xxx).
+
+        config EXAMPLE_ANTHROPIC_MODEL
+            string "Model"
+            default "claude-sonnet-4-20250514"
+            depends on EXAMPLE_AI_PROVIDER_ANTHROPIC
+            help
+                claude-sonnet-4-20250514, claude-3-5-sonnet-20241022,
+                claude-3-5-haiku-20241022, etc.
+
+        config EXAMPLE_ANTHROPIC_API_URL
+            string "API URL"
+            default "https://api.anthropic.com/v1/messages"
+            depends on EXAMPLE_AI_PROVIDER_ANTHROPIC
+            help
+                Anthropic Messages endpoint.
+                Change this for proxy / gateway services.
+
+        # ---- Coze ----
+        config EXAMPLE_COZE_API_KEY
+            string "API Key"
+            default ""
+            depends on EXAMPLE_AI_PROVIDER_COZE
+
+        config EXAMPLE_COZE_BOT_ID
+            string "Bot ID"
+            default ""
+            depends on EXAMPLE_AI_PROVIDER_COZE
+
+        config EXAMPLE_COZE_API_URL
+            string "API URL"
+            default "https://api.coze.cn/v3/chat"
+            depends on EXAMPLE_AI_PROVIDER_COZE
+
+        # ---- XiaoZhi ----
+        config EXAMPLE_XIAOZHI_API_KEY
+            string "API Key"
+            default ""
+            depends on EXAMPLE_AI_PROVIDER_XIAOZHI
+
+        config EXAMPLE_XIAOZHI_API_URL
+            string "API URL"
+            default "https://api.xiaozhi.me/v1/chat"
+            depends on EXAMPLE_AI_PROVIDER_XIAOZHI
+    endmenu
+
+    menu "AI Personality Settings"
+        config EXAMPLE_AI_NAME
+            string "AI Name"
+            default "小智"
+
+        config EXAMPLE_AI_GREETING
+            string "AI Greeting"
+            default "你好！我是小智，你的AI伴侣。我可以帮你控制智能家居，也可以陪你聊天哦！"
+    endmenu
+
+endmenu
